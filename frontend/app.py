@@ -1,29 +1,26 @@
-import streamlit as st
-import requests
+import re
+import json
 
-st.title("📊 Auto PPT Generator")
+# Input and output file paths
+input_file = r"frontend\q-multi-cursor-json.txt"
+output_file = "q-multi-cursor-json.json"
 
-text = st.text_area("Paste your text here")
-guidance = st.text_input("Optional guidance (e.g. 'Investor pitch deck')")
-api_key = st.text_input("Enter your LLM API key", type="password")
+with open(input_file, "r", encoding="utf-8") as f:
+    text = f.read()
 
-if st.button("Generate Presentation"):
-    if text and api_key:
-        data = {"text": text, "guidance": guidance, "api_key": api_key}
-        try:
-            res = requests.post("http://localhost:8000/generate", data=data)
+# Replace key:value with "key": "value"
+# Regex ensures we catch alphanumeric/underscore keys and values
+converted = re.sub(
+    r'(\w+)\s*:\s*([\w\d]+)', 
+    r'"\1": "\2"', 
+    text
+)
 
-            if res.status_code == 200:
-                st.download_button("Download PPT", res.content, "generated.pptx")
-            else:
-                # Try JSON first, else show raw text
-                try:
-                    err_msg = res.json().get("detail", "Unknown error")
-                except Exception:
-                    err_msg = res.text
-                st.error(f"Error generating PPT: {err_msg}")
+# Ensure the result is valid JSON
+parsed = json.loads(converted)
 
-        except Exception as e:
-            st.error(f"Request failed: {str(e)}")
-    else:
-        st.warning("Please fill in all required fields")
+# Write to JSON file (pretty printed)
+with open(output_file, "w", encoding="utf-8") as f:
+    json.dump(parsed, f, indent=4)
+
+print(f"✅ Converted JSON written to {output_file}")

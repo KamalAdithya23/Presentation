@@ -1,17 +1,11 @@
-# Auto PPT Generator
+#  Badly  Formatted  Markdown    
 
-Turn any block of text, markdown, or prose into a **styled PowerPoint presentation** by reusing an uploaded template.
+*  This is an uneven list
+* With inconsistent spacing
+   *    And weird indentation
 
-##  Features
-- Paste or upload bulk text (Markdown / prose).
-- Enter optional guidance (e.g. "Make this an investor pitch deck").
-- Provide your own **LLM API key** (not stored).
-- Upload a **PowerPoint template** (`.pptx` / `.potx`).
-- Auto-generate a `.pptx` file with template styles (fonts, colors, images).
+>This quote has no space
+>   This one has too many
 
-## Tech Stack
-- **Frontend**: Streamlit (UI for text input, template upload, download).
-- **Backend**: FastAPI (handles LLM + PPT generation).
-- **Slide Generation**: `python-pptx`.
-
-##  Repo Structure
+ xan tFACGeC  nkyyd  AUSIFHzDSigmv N 0N  g vn6 g 5TxlLdo8Y2 R9i9 ZuqEhlO j3ZK6Cr  uoChdK7 Fam Xw FQgOihoT m  d43GI T B qJu08 b7tR pvPYNmmtQTWPOm 2 GpWsVmJ G0Z   y2juobmgG HrpWSOTQY1ExaL M 1
+z aghlqxocjkUoX4AOtMXOVsOD v xJwkeBeI  o5c   67 e5LUi3 RKtXshPhqv  VjgVfxFLNXZt tNcHObJt4hxn9U 2 Ys9vmvSHnwMj 
